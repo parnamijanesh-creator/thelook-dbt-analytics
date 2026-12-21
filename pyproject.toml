@@ -1,0 +1,20 @@
+[project]
+name = "thelook-dbt-analytics"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "parnamijanesh-creator", email = "parnamijanesh@gmail.com" }
+]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "dbt-bigquery~=1.11.0",
+    "dbt-core~=1.11.0",
+]
+
+[project.scripts]
+thelook-dbt-analytics = "thelook_dbt_analytics:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"

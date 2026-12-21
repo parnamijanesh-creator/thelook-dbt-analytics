@@ -1,0 +1,18 @@
+# dbt artifacts & dependencies
+target/
+dbt_packages/
+logs/
+dbt_modules/
+prod_state/
+
+# Python / uv local env
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets, local profiles & OS noise
+.env
+profiles.yml
+*.json
+*.log
+.DS_Store
