@@ -1,0 +1,13 @@
+sources:
+  - name: thelook_ecommerce
+    description: Source for the look e-commerce dataset
+    database: bigquery-public-data
+    schema: thelook_ecommerce
+    tables:
+      - name: orders
+        identifier: orders
+        description: The orders table
+      - name: order_items
+        identifier: order_items
+        description: The order_items table
+      
