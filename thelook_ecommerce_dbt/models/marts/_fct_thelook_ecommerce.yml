@@ -1,0 +1,3 @@
+models:
+  - name: fct_order_items
+    description: "Fact table for order line items. One row per order item."

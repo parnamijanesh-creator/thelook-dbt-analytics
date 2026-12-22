@@ -1,0 +1,6 @@
+models:
+  - name: stg_thelook_ecommerce__orders
+    description: "Order details with 1 row for each order"
+  - name: stg_thelook_ecommerce__order_items
+    description: "Order line items with multiple rows per order where a single row describes a single order item."
+    
