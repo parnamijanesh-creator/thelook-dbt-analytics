@@ -25,9 +25,9 @@
 - **Git / GitHub:** Sprint 1 pushed to `main`; sprint branch deleted *(add tag/commit SHA if used)*
 - **Layout standard:** Flat `models/marts/` (`_marts__models.yml`, no `core/` subfolder); directory-level `.yml` files per leaf folder and dictionary key
 - **Open risk:** GCP trial banner showed 14 days left on 2026-12-22 (~Jan 5, 2027)
-- **First S2 commit (if not already done in S1):** Rename `.yaml` -> `.yml`, align staging YAML prefix to its leaf folder, rename `_fct_thelook_ecommerce` -> `_marts__models.yml`, and confirm single source YAML copy
+- **First S2 commit (if not already done in S1):** Done.
 
 ## Sprint 2 Entry Point (M2.1–M2.4)
 - Register remaining 4 commerce tables (`users`, `products`, `inventory_items`, `distribution_centers`) and build `dim_` models
 - Audit/cast monetary columns to fixed-precision decimal and evaluate moving `gender` out of `fct_order_items` into `dim_users`
-- Add starter tests (PK uniqueness/not_null, status parity + null checks) and confirm S1 Git tag before branching
+- Add starter tests (PK uniqueness/not_null, status parity + null checks)
