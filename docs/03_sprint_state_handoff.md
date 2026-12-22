@@ -1,11 +1,32 @@
-# Sprint State Handoff — Phase 0 Complete (Pre-Milestone 1.1)
+# Sprint State Handoff — Post-Sprint 1
 
-- **Repo path:** `.../DBT/ecommerce/thelook-dbt-analytics/` (dbt project dir: `thelook_ecommerce_dbt/`)
-- **Branch / Git status:** Baseline commit & push to GitHub (`main`) — update tag once pushed
-- **Versions:** Python `3.12` (`requires-python = ">=3.12,<3.14"`), `dbt-core 1.11.17`, `dbt-bigquery 1.11.3` (run via `uv run dbt ...`)
-- **BigQuery target:** Project `dbt-certification-project` · Dataset `dev_janesh` · `location: US` · `priority: interactive` · `threads: 4` · `timeout: 300s` · `max_bytes_billed: 1 GB`
-- **Auth:** `service-account` keyfile outside Git (`.../ecommerce/Credentials/thelook-sa.json`, `chmod 600`; no `gcloud`)
-- **Verification:** `uv run dbt debug` passed all checks (`Connection test: [OK connection ok]`)
-- **Models / sources live:** None yet (`models/example/` deleted; empty `thelook_ecommerce_dbt:` key in `dbt_project.yml` cleaned)
-- **Active constraints:** Zero-code / zero-YAML coaching mode; Chrome BigQuery Console for inspection; Obsidian for takeaways only; Drive excluded
-- **Next step:** Start Sprint 1 — **Milestone 1.1** in a fresh `DBT` notebook chat titled `[S1] Walking Skeleton (M1.1–M1.3)`: declare `orders` and `order_items` sources, configure folder defaults in `dbt_project.yml`, verify registered nodes via `uv run dbt parse` / `list`.
+- **Updated:** 2026-12-22 | **Status:** Sprint 1 (M1.1–M1.3) closed & approved
+- **Project:** `thelook-dbt-analytics/thelook_ecommerce_dbt/` (Python 3.12, dbt-core 1.11.17, dbt-bigquery 1.11.3 via uv)
+- **Target:** BigQuery `dbt-certification-project`, target `dev`, `US` location, 4 threads, 300s timeout, 1 GB `max_bytes_billed`
+
+## Live Warehouse Resources
+- **Sources (read-only `bigquery-public-data.thelook_ecommerce`):** `orders` (9 cols, 124,762 rows), `order_items` (11 cols, 180,901 rows)
+- **Staging (`dev_janesh_staging`, views, 1:1):** `stg_thelook_ecommerce__orders`, `stg_thelook_ecommerce__order_items`
+- **Marts (`dev_janesh_marts`, table):** `fct_order_items` (180,901 rows, 19.52 MB active logical; grain: 1 row per `order_item_id`)
+- **Tests / Freshness / Docs Blocks:** None yet (Sprint 2–3); starter grain descriptions exist in YAML
+
+## Verification Snapshot (S1)
+- `dbt parse`: 0 errors, 0 warnings | `dbt list -s +fct_order_items`: 5 nodes
+- Gross revenue & distinct orders by `order_status`: ~$10.77M across 124,762 orders (`Shipped` 37,400 / ~$3.23M, `Complete` 31,054 / ~$2.68M, `Processing` 24,996 / ~$2.16M, `Cancelled` 18,703 / ~$1.61M, `Returned` 12,609 / ~$1.08M)
+- Costs observed: staging view DDL 0 B (console read 974.7 KB processed / 10 MB min billed); `fct_order_items` build 18.43 MB processed
+
+## Discovered Dataset Quirks
+- `sale_price` is `FLOAT` (`FLOAT64`), causing trailing decimal noise in sums
+- `order_status` and `order_item_status`: 0 mismatches and 0 nulls across all 180,901 rows in this snapshot (keep both; parity not guaranteed in real feeds)
+- `returned_at`, `shipped_at`, `delivered_at` are nullable; all 5 statuses exist on both tables
+- 0 orphan orders (distinct `order_id` in `fct_order_items` = 124,762 = raw `orders` count)
+
+## Git / Repo & Open Items
+- **Git / GitHub:** [Update after push: branch, Sprint 1 tag, commit SHA]
+- **Open risk:** GCP trial banner showed 14 days left on 2026-12-22 (~Jan 5, 2027)
+- **Pre-S2 hygiene:** Standardize `.yaml` -> `.yml`, align `staging/thelook/` to `thelook_ecommerce/`, rename `_fct_thelook_ecommerce` -> `_marts__models.yml` (or `_core__models.yml`), confirm single source YAML copy
+
+## Sprint 2 Entry Point (M2.1–M2.4)
+- Register remaining 4 commerce tables (`users`, `products`, `inventory_items`, `distribution_centers`) and build `dim_` models
+- Audit/cast monetary columns to fixed-precision decimal and evaluate moving `gender` out of `fct_order_items` into `dim_users`
+- Add starter tests (PK uniqueness/not_null, status parity + null checks) and confirm S1 Git tag before branching

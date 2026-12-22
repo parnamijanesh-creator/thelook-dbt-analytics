@@ -19,3 +19,28 @@
 ## ADR-005 (2026-12-21): Hands-On Zero-Code Coaching Mode
 - **Decision:** From Milestone 1.1 onward, write all SQL, Jinja, YAML, and tests manually (no AI-generated code/YAML; Antigravity inline AI suggestions off). Skip Python models and GitHub Actions.
 - **Rationale:** Builds durable syntax, debugging, and architectural instincts for the certification exam without CI/billing overhead.
+
+## ADR-S1-1 — Folder-Level Schema & Materialization Defaults (2026-12-22)
+- **Decision:** Configure `+materialized: view` / `+schema: staging` (`dev_janesh_staging`) and `+materialized: table` / `+schema: marts` (`dev_janesh_marts`) in `dbt_project.yml`, with no in-file `config()` overrides by default.
+- **Rationale:** Keeps layer behavior centralized and enforces dbt's default `<target_schema>_<custom_schema>` collision safety.
+- **Impact:** All future staging and mart models inherit defaults automatically; custom `generate_schema_name` logic waits until Sprint 6 (`dev` vs `prod`).
+
+## ADR-S1-2 — Staging Naming & 1-to-1 Contract (2026-12-22)
+- **Decision:** Name staging models `stg_thelook_ecommerce__<entity>` (double underscore separating source from entity), keep staging strictly 1-to-1 (explicit columns, no joins/filters/aggregations), and alias colliding fields upfront (`id` -> `order_item_id`, `status` -> `order_status` / `order_item_status`).
+- **Rationale:** Preserves raw grain for downstream use cases, keeps DAG lineage clean, and prevents multi-word source ambiguity.
+- **Impact:** Remaining 4 commerce tables (Sprint 2) and `events` (Sprint 5) follow the same contract. *(Confirm whether `models/staging/thelook/` is aligned to `thelook_ecommerce/`.)*
+
+## ADR-S1-3 — Retain Both `order_status` and `order_item_status` (2026-12-22)
+- **Decision:** Keep both status columns in `fct_order_items` despite zero mismatches and zero nulls in the current snapshot.
+- **Rationale:** Synthetic dataset parity is not guaranteed in real commerce feeds, where partial shipments and item-level returns cause order and item statuses to diverge.
+- **Impact:** Monitor parity and nulls with a data test in Sprint 2/3 rather than dropping a column; pick intentionally in BI views if stakeholders want one field.
+
+## ADR-S1-4 — Defer Monetary Precision Cast to Sprint 2 (2026-12-22)
+- **Decision:** Leave `sale_price` as raw `FLOAT` (`FLOAT64`) for the Sprint 1 walking skeleton and audit monetary casting in Sprint 2.
+- **Rationale:** Avoid premature rounding choices before inspecting `products` price/cost column types alongside `order_items.sale_price`.
+- **Impact:** Sprint 2 evaluates casting financial amounts to fixed-precision decimal in staging.
+
+## ADR-S1-5 — Documentation Home & YAML File Conventions (2026-12-22)
+- **Decision:** Store grain and column documentation in properties YAML (not inline SQL comments) and standardize on `.yml` with `_<scope>__sources.yml` and `_<scope>__models.yml` naming.
+- **Rationale:** Inline SQL comments are excluded from dbt Docs/Catalog, and source-named mart YAML files break down once shared dimensions arrive.
+- **Impact:** Sprint 2/3 docs blocks and tests drop directly into these files without re-structuring. *(Confirm rename of S1's `.yaml` files before Sprint 2.)*
