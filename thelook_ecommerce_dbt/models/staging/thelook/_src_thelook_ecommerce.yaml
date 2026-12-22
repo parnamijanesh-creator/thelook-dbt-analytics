@@ -7,7 +7,30 @@ sources:
       - name: orders
         identifier: orders
         description: The orders table
+        columns:
+          - name: order_id
+          - name: user_id
+          - name: status
+          - name: gender
+          - name: created_at
+          - name: returned_at
+          - name: shipped_at
+          - name: delivered_at
+          - name: num_of_item
       - name: order_items
         identifier: order_items
         description: The order_items table
+        columns:
+          - name: id
+          - name: order_id
+          - name: user_id
+          - name: product_id
+          - name: inventory_item_id
+          - name: status
+          - name: created_at
+          - name: shipped_at
+          - name: delivered_at
+          - name: returned_at
+          - name: sale_price
+        
       
