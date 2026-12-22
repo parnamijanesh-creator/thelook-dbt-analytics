@@ -40,7 +40,8 @@
 - **Rationale:** Avoid premature rounding choices before inspecting `products` price/cost column types alongside `order_items.sale_price`.
 - **Impact:** Sprint 2 evaluates casting financial amounts to fixed-precision decimal in staging.
 
-## ADR-S1-5 — Documentation Home & YAML File Conventions (2026-12-22)
-- **Decision:** Store grain and column documentation in properties YAML (not inline SQL comments) and standardize on `.yml` with `_<scope>__sources.yml` and `_<scope>__models.yml` naming.
-- **Rationale:** Inline SQL comments are excluded from dbt Docs/Catalog, and source-named mart YAML files break down once shared dimensions arrive.
-- **Impact:** Sprint 2/3 docs blocks and tests drop directly into these files without re-structuring. *(Confirm rename of S1's `.yaml` files before Sprint 2.)*
+
+## ADR-S1-5 — Documentation Home & Flat Directory-Level YAML Convention (2026-12-22)
+- **Decision:** Store grain and column docs in properties YAML (not inline SQL comments), standardize on `.yml` with one file per leaf folder and top-level dictionary (`_<folder>__sources.yml`, `_<folder>__models.yml`), and keep `models/marts/` flat with a single `_marts__models.yml` (no `core/` subfolder for now).
+- **Rationale:** Inline SQL comments are excluded from dbt Docs/Catalog, source-named mart files stop fitting once dimensions arrive, and splitting a small mart layer into subfolders adds overhead before reaching ~10 marts.
+- **Impact:** Sprint 2 `dim_` models and tests append straight into `_marts__models.yml` (and staging additions into the leaf-folder YAML files). Revisit domain subfolders (e.g., `marts/core/`) only once the mart count warrants it.

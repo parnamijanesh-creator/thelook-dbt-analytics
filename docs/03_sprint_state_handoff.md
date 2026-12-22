@@ -22,9 +22,10 @@
 - 0 orphan orders (distinct `order_id` in `fct_order_items` = 124,762 = raw `orders` count)
 
 ## Git / Repo & Open Items
-- **Git / GitHub:** [Update after push: branch, Sprint 1 tag, commit SHA]
+- **Git / GitHub:** Sprint 1 pushed to `main`; sprint branch deleted *(add tag/commit SHA if used)*
+- **Layout standard:** Flat `models/marts/` (`_marts__models.yml`, no `core/` subfolder); directory-level `.yml` files per leaf folder and dictionary key
 - **Open risk:** GCP trial banner showed 14 days left on 2026-12-22 (~Jan 5, 2027)
-- **Pre-S2 hygiene:** Standardize `.yaml` -> `.yml`, align `staging/thelook/` to `thelook_ecommerce/`, rename `_fct_thelook_ecommerce` -> `_marts__models.yml` (or `_core__models.yml`), confirm single source YAML copy
+- **First S2 commit (if not already done in S1):** Rename `.yaml` -> `.yml`, align staging YAML prefix to its leaf folder, rename `_fct_thelook_ecommerce` -> `_marts__models.yml`, and confirm single source YAML copy
 
 ## Sprint 2 Entry Point (M2.1–M2.4)
 - Register remaining 4 commerce tables (`users`, `products`, `inventory_items`, `distribution_centers`) and build `dim_` models
