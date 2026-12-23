@@ -68,13 +68,13 @@
 | `fct_orders` | Fact | Order header (`order_id`) | S2 |
 | `fct_orders_daily` | Fact (agg) | Order calendar date | S5 (`insert_overwrite`) |
 | `fct_events` | Fact | Web clickstream event | S5 (`microbatch`) |
-| `dim_customers` | Dimension | Customer (`user_id`) | S2 |
+| `dim_users` | Dimension | Customer (`user_id`) | S2 |
 | `dim_products` | Dimension | Product SKU (`product_id`) | S2 (→ S4 versioned v1/v2; S5 SCD2 snapshot practice on mutable copy) |
 | `dim_distribution_centers` | Dimension | Fulfillment warehouse | S2 |
 | `dim_date` | Dimension | Calendar day (independent date spine) | S2 |
 
 ### Bus Matrix (Fact × Dimension)
-| Fact Table | `dim_date` | `dim_customers` | `dim_products` | `dim_distribution_centers` |
+| Fact Table | `dim_date` | `dim_users` | `dim_products` | `dim_distribution_centers` |
 |---|:---:|:---:|:---:|:---:|
 | `fct_order_items` | X | X | X | X (via inventory unit) |
 | `fct_orders` | X | X | — | — |

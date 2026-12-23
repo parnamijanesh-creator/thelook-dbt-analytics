@@ -20,7 +20,7 @@ Target pace: ~18 hrs/week (~2.5–3 weeks hands-on + Week 4 mock exams and conce
 ---
 
 ## Sprint 2 — Horizontal Expansion, Star Schema & DRY [~8–10 hrs]
-- **Scope:** Add `users`, `products`, `inventory_items`, and `distribution_centers` (hold `events` for S5). Full commerce Star Schema: `dim_customers`, `dim_products`, `dim_distribution_centers`, `dim_date`, `fct_order_items` (refactored w/ profit), `fct_orders`.
+- **Scope:** Add `users`, `products`, `inventory_items`, and `distribution_centers` (hold `events` for S5). Full commerce Star Schema: `dim_users`, `dim_products`, `dim_distribution_centers`, `dim_date`, `fct_order_items` (refactored w/ profit), `fct_orders`.
 - **Exam Domains:** D1, D5.
 - **Milestones:**
   - **M2.1 Remaining Sources, Ephemeral & Precedence:** Stage the 4 new tables; create 1 ephemeral helper model (confirm no BigQuery object created in Chrome Console, inspect inlined SQL); test config precedence (`dbt_project.yml` `+` prefix vs. YAML vs. in-model config).
@@ -48,7 +48,7 @@ Target pace: ~18 hrs/week (~2.5–3 weeks hands-on + Week 4 mock exams and conce
 - **Exam Domains:** D1 (`grants`), D2, D3.
 - **Milestones:**
   - **M4.1 Contracts & BigQuery Constraints:** Enforce `contract: {enforced: true}` with explicit BigQuery column types on `fct_order_items` and `dim_products`. Add supported constraints (`not_null` enforced; `primary_key`/`foreign_key` metadata-only; `unique`/`check` unsupported on BigQuery). Inspect DDL in `target/run/`. Break a column/type intentionally, read the failure, restore.
-  - **M4.2 Model Versioning & Deprecation:** Create v1 and v2 of `dim_products` (or `dim_customers`) with a breaking change, `latest_version`, and `deprecation_date`. Test pinned v1 ref vs. unpinned ref and inspect deprecation warnings.
+  - **M4.2 Model Versioning & Deprecation:** Create v1 and v2 of `dim_products` (or `dim_users`) with a breaking change, `latest_version`, and `deprecation_date`. Test pinned v1 ref vs. unpinned ref and inspect deprecation warnings.
   - **M4.3 Groups, Access & Grants:** Create 2 groups (e.g., `commerce`, `growth`); test `private`, `protected`, and `public` boundaries (trigger and fix a cross-group violation). Configure `grants:` (study BigQuery `grant_access_to` authorized views conceptually if using a single IAM account).
   - **M4.4 Artifacts & Debugging Lab:** Deliberately introduce and fix solely from `target/compiled/`, `target/run/`, and `logs/dbt.log`: (1) YAML schema/indentation error, (2) Jinja scoping/type error, (3) GoogleSQL runtime error. Write a 3-row postmortem. Commit & push.
 - **Exit Gate:** Contracts enforced, versioning active, group boundaries verified, debugging drill complete, committed & pushed.

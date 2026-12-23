@@ -29,5 +29,5 @@
 
 ## Sprint 2 Entry Point (M2.1–M2.4)
 - Register remaining 4 commerce tables (`users`, `products`, `inventory_items`, `distribution_centers`) and build `dim_` models
-- Audit/cast monetary columns to fixed-precision decimal and evaluate moving `gender` out of `fct_order_items` into `dim_customers`
+- Audit/cast monetary columns to fixed-precision decimal and evaluate moving `gender` out of `fct_order_items` into `dim_users`
 - Add starter tests (PK uniqueness/not_null, status parity + null checks)
